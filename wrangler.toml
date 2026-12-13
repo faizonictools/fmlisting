@@ -1,0 +1,11 @@
+name = "fmlisting"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+# Submissions / review queues database.
+# database_id is filled in when the D1 database is created at deploy time.
+[[d1_databases]]
+binding = "DB"
+database_name = "fmlisting"
+database_id = "REPLACE_AT_DEPLOY"

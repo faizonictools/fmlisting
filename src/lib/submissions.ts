@@ -1,15 +1,7 @@
-import { createClient } from '@supabase/supabase-js';
-
-type Env = Record<string, string | undefined>;
-
-function getEnv(locals: any): Env {
-  const runtimeEnv = locals?.runtime?.env ?? {};
-  return {
-    SUPABASE_URL: runtimeEnv.SUPABASE_URL ?? import.meta.env.SUPABASE_URL,
-    SUPABASE_SERVICE_ROLE_KEY:
-      runtimeEnv.SUPABASE_SERVICE_ROLE_KEY ?? import.meta.env.SUPABASE_SERVICE_ROLE_KEY,
-  };
-}
+// Form submissions -> Cloudflare D1 `submissions` table (review queues).
+// Binding name: DB (see wrangler.toml). Nothing auto-publishes; every
+// submission lands as 'pending' (or 'auto-denied' by the free checks)
+// for human review.
 
 export type SubmissionType = 'listing' | 'post' | 'claim' | 'contact' | 'review';
 
@@ -48,22 +40,28 @@ export async function handleSubmission(
     }
   }
 
-  const env = getEnv(locals);
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+  const db = locals?.runtime?.env?.DB;
+  if (!db) {
     return json({ ok: false, error: 'Submissions are not configured yet' }, 503);
   }
 
   const denyReason = freeChecks(type, payload);
-  const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
-  const { error } = await supabase.from('submissions').insert({
-    type,
-    payload,
-    email: String(payload.email ?? ''),
-    status: denyReason ? 'auto-denied' : 'pending',
-    ai_reason: denyReason,
-  });
-
-  if (error) {
+  try {
+    await db
+      .prepare(
+        `INSERT INTO submissions (id, type, payload, email, status, ai_reason)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(
+        crypto.randomUUID(),
+        type,
+        JSON.stringify(payload),
+        String(payload.email ?? ''),
+        denyReason ? 'auto-denied' : 'pending',
+        denyReason,
+      )
+      .run();
+  } catch {
     return json({ ok: false, error: 'Could not save submission' }, 500);
   }
   return json({ ok: true });
