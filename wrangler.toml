@@ -8,4 +8,4 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "fmlisting"
-database_id = "REPLACE_AT_DEPLOY"
+database_id = "469b0cdd-ed51-4bb9-a04f-f6f2948d1951"
