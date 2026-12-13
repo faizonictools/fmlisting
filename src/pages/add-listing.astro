@@ -1,0 +1,69 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormScript from '../components/FormScript.astro';
+---
+<BaseLayout title="Add your free listing" description="Add your business to fmlisting.online for free — reviewed, then live.">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/listings/">Explore listings</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Add a listing</span></nav>
+          <div class="section-kicker">Free business listing</div>
+          <h1>Add your free listing.</h1>
+          <p class="lead">Tell customers who you are, where you are, and why you are worth choosing. Reviewed by a human, then live — always free.</p>
+        </div>
+      </section>
+      <section class="page-section">
+        <div class="container">
+          <div class="form-layout">
+            <div class="form-card">
+              <h2>Your business details</h2>
+              <p class="form-intro">Use real, public details only — you can claim and manage your listing after approval.</p>
+              <form class="page-form" data-api-form="/api/submit-listing">
+                <div class="form-field full">
+                  <label>Listing type *</label>
+                  <div class="type-picker">
+                    <label class="type-option"><input type="radio" name="type" value="business" checked><span>Business</span></label>
+                    <label class="type-option"><input type="radio" name="type" value="service"><span>Service</span></label>
+                    <label class="type-option"><input type="radio" name="type" value="real-estate"><span>Real Estate</span></label>
+                    <label class="type-option"><input type="radio" name="type" value="product"><span>Product</span></label>
+                  </div>
+                </div>
+                <div class="form-field"><label for="bizName">Business name *</label><input id="bizName" name="name" required placeholder="Your business name"></div>
+                <div class="form-field"><label for="bizTagline">Tagline</label><input id="bizTagline" name="tagline" placeholder="One short line about what you do"></div>
+                <div class="form-field"><label for="bizCategory">Category *</label><select id="bizCategory" name="category" required><option value="food">Food &amp; Drink</option><option value="home">Home Services</option><option value="health">Health &amp; Wellness</option><option value="beauty">Beauty &amp; Personal Care</option><option value="digital">Digital &amp; Technology</option><option value="business">Business Services</option><option value="shopping">Shopping &amp; Retail</option><option value="travel">Travel &amp; Stay</option><option value="automotive">Automotive</option><option value="education">Education</option><option value="realestate">Real Estate</option><option value="construction">Construction</option><option value="other">Other</option></select><p class="field-help">Choose “Other” if none fit — new categories are added on approval.</p></div>
+                <div class="form-field"><label for="bizCountry">Country *</label><select id="bizCountry" name="country" required><option value="usa">United States</option><option value="uk">United Kingdom</option><option value="canada">Canada</option><option value="australia">Australia</option><option value="uae">United Arab Emirates</option></select></div>
+                <div class="form-field"><label for="bizCity">City *</label><input id="bizCity" name="city" required placeholder="City"></div>
+                <div class="form-field"><label for="bizAddress">Address</label><input id="bizAddress" name="address" placeholder="Street address"></div>
+                <div class="form-field"><label for="bizPhone">Phone</label><input id="bizPhone" name="phone" type="tel" placeholder="+1 555 000 0000"></div>
+                <div class="form-field"><label for="bizWebsite">Website</label><input id="bizWebsite" name="website" type="url" placeholder="https://yourwebsite.com"></div>
+                <div class="form-field full"><label for="bizEmail">Business email</label><input id="bizEmail" name="email" type="email" placeholder="hello@yourbusiness.com"></div>
+                <div class="form-field full"><label for="bizDescription">Description *</label><textarea id="bizDescription" name="description" required placeholder="What do you offer, who is it for, and what makes you different? Write it like you would explain it to a customer."></textarea></div>
+                <div class="form-field"><label for="bizHours">Opening hours</label><textarea id="bizHours" name="hours" placeholder="Mon–Fri: 9 AM – 6 PM&#10;Sat: 10 AM – 4 PM&#10;Sun: Closed"></textarea></div>
+                <div class="form-field"><label for="bizSocial">Social links</label><textarea id="bizSocial" name="social" placeholder="One link per line (Facebook, Instagram, LinkedIn…)"></textarea></div>
+                <div class="form-field"><label>Logo</label><label class="upload-box"><input type="file" accept="image/*"><strong>Click to upload a logo</strong><span>Square image works best.</span></label></div>
+                <div class="form-field"><label>Cover photo</label><label class="upload-box"><input type="file" accept="image/*"><strong>Click to upload a cover photo</strong><span>A wide photo of your place or work.</span></label></div>
+                <div class="form-field full"><button class="btn btn-dark" type="submit">Submit listing <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></button></div>
+              </form>
+              <div class="form-success"><strong>Thanks — your listing is in.</strong> It enters the review queue; once approved your profile page goes live and we email you the link.</div>
+            </div>
+            <aside>
+              <div class="side-card">
+                <h3>Why list here?</h3>
+                <ul class="check-list">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Completely free — no paid tier, no hidden fees.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>A clean profile page customers can find and trust.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Reviewed by a human, so the directory stays useful.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Claim and update your details any time after approval.</span></li>
+              </ul>
+              </div>
+              <div class="side-card">
+                <h3>How review works</h3>
+                <p>We check that the business is real and the details are accurate. Approved listings go live right away; if something is missing, we email you what to fix.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+  
+  <FormScript />
+</BaseLayout>

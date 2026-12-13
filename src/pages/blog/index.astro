@@ -1,0 +1,37 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCategories, getPosts, categoryName } from '../../lib/content';
+
+const categories = await getCategories();
+const posts = await getPosts();
+---
+<BaseLayout title="Guest posts & articles" description="Helpful articles from business owners and writers — publish yours free on fmlisting.online." current="/blog/">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Guest posts' }]}
+    kicker="Articles & guides"
+    title="Ideas worth passing on."
+    lead="Helpful articles from business owners, practitioners and writers. Anyone can publish for free — every article is reviewed, then goes live right away."
+  />
+  <section class="page-section">
+    <div class="container">
+      <div class="directory-toolbar"><div class="results-status">Showing <strong>example articles</strong></div></div>
+      <div class="listing-grid">
+        {posts.map(p => (
+          <PostCard slug={p.slug} entry={p.entry} categoryName={categoryName(categories, p.entry.category)} />
+        ))}
+      </div>
+      <div style="margin-top:64px">
+        <CtaBand
+          title="Have something useful to share?"
+          text="Publish an article for free. Write it for the reader first, keep it original, and we will review it and put it live right away."
+          btnLabel="Publish your article"
+          btnHref="/submit-guest-post/"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

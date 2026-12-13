@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { DocumentRenderer } from '@keystatic/core/renderer';
+import { reader } from '../lib/content';
+
+const page = await reader.collections.pages.read('disclaimer');
+const content = page ? await page.content() : [];
+---
+<BaseLayout title="Disclaimer" description="Disclaimer — fmlisting.online.">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Disclaimer' }]}
+    kicker="Legal"
+    title="Disclaimer"
+  />
+  <section class="page-section">
+    <div class="container">
+      <div class="prose">
+        <DocumentRenderer document={content} />
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

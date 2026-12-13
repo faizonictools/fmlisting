@@ -1,0 +1,33 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { DocumentRenderer } from '@keystatic/core/renderer';
+import { reader } from '../lib/content';
+
+const page = await reader.collections.pages.read('about');
+const content = page ? await page.content() : [];
+---
+<BaseLayout title="About" description="About — fmlisting.online.">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+    kicker="About fmlisting.online"
+    title="A simple place to get found — and get published."
+  />
+  <section class="page-section">
+    <div class="container">
+      <div class="prose">
+        <DocumentRenderer document={content} />
+      </div>
+      <div style="margin-top:64px">
+        <div class="cta-band">
+          <h2>Join in — it is free.</h2>
+          <p>Add your business listing, or publish an article and share what you know. Review first, then live.</p>
+          <a class="btn btn-primary" href="/add-listing/">Add your free listing
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { DocumentRenderer } from '@keystatic/core/renderer';
+import { getCategories, getPosts, categoryName } from '../../lib/content';
+import { PEN_ICON, icon } from '../../lib/icons';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const resolved = await Promise.all(posts.map(async p => ({
+    params: { slug: p.slug },
+    props: { post: p, content: await p.entry.content() },
+  })));
+  return resolved;
+}
+
+const { post, content } = Astro.props;
+const entry = post.entry;
+const categories = await getCategories();
+const catName = categoryName(categories, entry.category);
+const related = (await getPosts()).filter(p => p.slug !== post.slug).slice(0, 3);
+const initials = entry.author.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase();
+---
+<BaseLayout title={entry.title} description={entry.excerpt} current="/blog/">
+  <section class="page-hero" style="padding-bottom:0">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span class="sep" aria-hidden="true">/</span>
+        <a href="/blog/">Guest posts</a><span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">{entry.title}</span>
+      </nav>
+      <div class="article-hero">
+        <div class="section-kicker">{catName}</div>
+        <h1 style="margin:0;color:var(--ink);font-size:clamp(32px,4.4vw,50px);font-weight:700;letter-spacing:-.055em;line-height:1.1">{entry.title}</h1>
+        <div class="article-meta">
+          <span class="author-avatar" aria-hidden="true">{initials}</span>
+          <span>{entry.author}</span><span aria-hidden="true">·</span>
+          {entry.example && <><span>Example article</span><span aria-hidden="true">·</span></>}
+          <span>5 min read</span>
+        </div>
+      </div>
+      <div class={`article-cover listing-image ${entry.gradient}`}>
+        {entry.example && <span class="sample-badge">Example post</span>}
+        <span class="scene-symbol" set:html={icon(PEN_ICON)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <article class="prose">
+        <DocumentRenderer document={content} />
+      </article>
+
+      <div class="author-box prose" style="max-width:760px">
+        <span class="author-avatar" aria-hidden="true" style="width:52px;height:52px;font-size:17px">{initials}</span>
+        <div>
+          <h3>{entry.author}</h3>
+          <p>Published on fmlisting.online — a free place for businesses to get discovered and for good ideas to get shared. Every listing and article is reviewed by a human before it goes live.</p>
+        </div>
+      </div>
+
+      <div class="section-heading" style="margin-top:72px">
+        <div class="section-heading-copy"><div class="section-kicker">Keep reading</div><h2>More articles.</h2></div>
+        <a class="text-link" href="/blog/">All articles
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="listing-grid">
+        {related.map(p => (
+          <PostCard slug={p.slug} entry={p.entry} categoryName={categoryName(categories, p.entry.category)} />
+        ))}
+      </div>
+
+      <div style="margin-top:64px">
+        <CtaBand
+          title="Write the next one."
+          text="Publish an article for free. Reviewed by a human, live right after approval — and read by people who are actually looking."
+          btnLabel="Publish your article"
+          btnHref="/submit-guest-post/"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCategories, getCountries } from '../lib/content';
+import { CATEGORY_ICONS, icon } from '../lib/icons';
+
+const categories = await getCategories();
+const countries = await getCountries();
+---
+<BaseLayout title="Categories" description="Browse free business listings by category and country on fmlisting.online." current="/categories/">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Categories' }]}
+    kicker="Browse by category"
+    title="Find the right kind of business."
+    lead="Twelve clear categories, no clutter. Pick one to see the businesses inside it — listing is always free."
+  />
+  <section class="page-section">
+    <div class="container">
+      <div class="category-tile-grid">
+        {categories.map(c => (
+          <a class="category-tile" href={`/category/${c.slug}/`}>
+            <span class="category-tile-icon" set:html={icon(CATEGORY_ICONS[c.entry.icon] ?? CATEGORY_ICONS.business)} />
+            <span><h3>{c.entry.name}</h3><p>{c.entry.description}</p></span>
+          </a>
+        ))}
+      </div>
+
+      <div class="section-heading" style="margin-top:64px">
+        <div class="section-heading-copy"><div class="section-kicker">Browse by country</div><h2>Start close to home.</h2><p>Businesses from every country are welcome. These country pages are where we begin.</p></div>
+      </div>
+      <div class="country-grid">
+        {countries.map(c => (
+          <a class="country-tile" href={`/country/${c.slug}/`}><span class="flag" aria-hidden="true">{c.entry.flag}</span><strong>{c.entry.name}</strong><span>Browse listings</span></a>
+        ))}
+      </div>
+
+      <div style="margin-top:64px">
+        <CtaBand
+          title="Your business belongs here too."
+          text="Add a free listing in minutes. Every submission is reviewed by a human, then published — no fees, no catch."
+          btnLabel="Add your free listing"
+          btnHref="/add-listing/"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

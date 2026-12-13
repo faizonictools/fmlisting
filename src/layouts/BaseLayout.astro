@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+}
+const { title, description = 'fmlisting.online is a free place to list your business and publish useful articles. Get discovered and share what you know.', current } = Astro.props;
+const fullTitle = title === 'home' ? 'fmlisting.online — Get found. Get published.' : `${title} — fmlisting.online`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#183d30" />
+  <meta name="description" content={description} />
+  <title>{fullTitle}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/" aria-label="fmlisting.online home">
+      <span class="brand-mark" aria-hidden="true">fm</span>
+      <span class="brand-name">fm<span>listing</span>.online</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+      <a href="/categories/">Categories</a>
+      <a href="/listings/" aria-current="page">Explore listings</a>
+      <a href="/blog/">Guest posts</a>
+      <a href="/#how-it-works">How it works</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="/about/">About</a>
+      <a class="btn btn-dark" href="/add-listing/">Add a free listing <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</header>
+  <main id="main">
+    <slot />
+  </main>
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">fm</span><span class="brand-name">fm<span>listing</span>.online</span></a><p>A simple place to help good businesses get discovered and good ideas get shared. Free to submit, built to be useful.</p></div>
+    <div class="footer-col"><h3>Explore</h3><a href="/categories/">Categories</a><a href="/listings/">Example listings</a><a href="/#how-it-works">How it works</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
+    <div class="footer-col"><h3>Contribute</h3><a href="/submit-guest-post/">Article guidelines</a><a href="/#faq">Frequently asked questions</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a><a href="/add-listing/">Add a business</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="currentYear"></span> fmlisting.online. All rights reserved.</span><span class="footer-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17s-6.5-3.8-6.5-8.5a3.7 3.7 0 0 1 6.5-2.2 3.7 3.7 0 0 1 6.5 2.2C16.5 13.2 10 17 10 17Z"/></svg> Built for independent businesses and curious readers.</span></div>
+</footer>
+  <script define:vars={{ current }}>
+    const menuToggle = document.querySelector('#menuToggle');
+    const primaryNav = document.querySelector('#primaryNav');
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+        primaryNav.classList.toggle('is-open', !isOpen);
+      });
+      primaryNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        primaryNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      }));
+    }
+    const yearEl = document.querySelector('#currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    if (current) {
+      document.querySelectorAll('.nav-links a, .nav-login').forEach(a => {
+        if (a.getAttribute('href') === current) a.setAttribute('aria-current', 'page');
+      });
+    }
+    document.querySelectorAll('.save-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const saved = button.classList.toggle('is-saved');
+        button.setAttribute('aria-pressed', String(saved));
+      });
+    });
+  </script>
+</body>
+</html>

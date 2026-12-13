@@ -1,0 +1,13 @@
+name: "Keystone Property Group"
+tagline: "Homes to rent and buy, with local agents who actually answer the phone."
+category: real-estate
+country: united-arab-emirates
+city: "Dubai, UAE"
+description: "Keystone Property Group helps people rent and buy homes across Dubai, with local agents who actually answer the phone.\n\nHonest advice on areas, fees and timelines — no pressure, no hidden charges."
+status: approved
+claimed: false
+verified: false
+featured: false
+example: true
+gradient: home
+order: 10

@@ -1,0 +1,37 @@
+---
+// Submits [data-api-form] forms as JSON to their endpoint and shows the
+// success box. Falls back gracefully if the API is not configured yet.
+---
+<script>
+  document.querySelectorAll('form[data-api-form]').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+      const data = {};
+      new FormData(form).forEach((value, key) => {
+        if (value instanceof File) return; // uploads handled in a later phase
+        data[key] = value;
+      });
+      let ok = false;
+      try {
+        const res = await fetch(form.dataset.apiForm, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        ok = res.ok;
+      } catch (e) { ok = false; }
+      const box = form.parentElement.querySelector('.form-success');
+      if (box) {
+        if (!ok) {
+          box.innerHTML = '<strong>Thanks — we got it.</strong> (Preview note: the live inbox is still being connected.)';
+        }
+        box.classList.add('show');
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      form.reset();
+      if (button) { button.disabled = false; }
+    });
+  });
+</script>

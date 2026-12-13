@@ -1,0 +1,55 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormScript from '../components/FormScript.astro';
+---
+<BaseLayout title="Claim your listing" description="Claim your business listing on fmlisting.online and manage your profile for free.">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Claim a listing</span></nav>
+          <div class="section-kicker">For business owners</div>
+          <h1>Claim your listing.</h1>
+          <p class="lead">Already listed here? Claim your profile to update your details, photos and hours — free, after a quick ownership check.</p>
+        </div>
+      </section>
+      <section class="page-section">
+        <div class="container">
+          <div class="form-layout">
+            <div class="form-card">
+              <h2>Claim details</h2>
+              <p class="form-intro">Send proof that the business is yours — an official email is fastest.</p>
+              <form class="page-form" data-api-form="/api/claim">
+                <div class="form-field"><label for="claimBiz">Business name *</label><input id="claimBiz" name="business" required placeholder="As it appears on the listing"></div>
+                <div class="form-field"><label for="claimUrl">Listing link</label><input id="claimUrl" name="listing_url" type="url" placeholder="Paste the listing page link if you have it"></div>
+                <div class="form-field"><label for="claimName">Your name *</label><input id="claimName" name="name" required placeholder="Your full name"></div>
+                <div class="form-field"><label for="claimRole">Your role *</label><input id="claimRole" name="role" required placeholder="Owner, manager, …"></div>
+                <div class="form-field"><label for="claimEmail">Official business email *</label><input id="claimEmail" name="email" type="email" required placeholder="you@yourbusiness.com"><p class="field-help">An email at your business domain is the fastest proof.</p></div>
+                <div class="form-field"><label for="claimWebsite">Business website</label><input id="claimWebsite" name="website" type="url" placeholder="https://yourwebsite.com"></div>
+                <div class="form-field full"><label>Proof of ownership</label><label class="upload-box"><input type="file"><strong>Click to upload proof</strong><span>Business registration, a utility bill, or a photo of your storefront signage.</span></label></div>
+                <div class="form-field full"><label for="claimMessage">Anything we should know?</label><textarea id="claimMessage" name="message" placeholder="Optional — tell us anything that helps verify your claim."></textarea></div>
+                <div class="form-field full"><button class="btn btn-dark" type="submit">Submit claim <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></button></div>
+              </form>
+              <div class="form-success"><strong>Thanks — your claim is in.</strong> We verify your proof and email you once your listing is yours to manage.</div>
+            </div>
+            <aside>
+              <div class="side-card">
+                <h3>How claiming works</h3>
+                <ul class="check-list">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Sign in or register — it takes a minute.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Send proof: an official business email, your website, or a document.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>We verify it by hand — no automated approvals.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>You get edit control and a Verified badge on your profile.</span></li>
+              </ul>
+              </div>
+              <div class="side-card">
+                <h3>Not listed yet?</h3>
+                <p>If your business is not on fmlisting.online yet, you do not need to claim anything — just add it.</p>
+                <a class="btn btn-primary" href="/add-listing/" style="margin-top:8px">Add your free listing <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+  
+  <FormScript />
+</BaseLayout>

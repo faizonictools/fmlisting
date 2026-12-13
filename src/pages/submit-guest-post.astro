@@ -1,0 +1,55 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormScript from '../components/FormScript.astro';
+---
+<BaseLayout title="Publish an article" description="Publish a free guest article on fmlisting.online — reviewed, then live right away." current="/blog/">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/blog/">Guest posts</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Publish an article</span></nav>
+          <div class="section-kicker">Free article publishing</div>
+          <h1>Publish your article.</h1>
+          <p class="lead">No login, no fee. Send a genuinely helpful, original article — we review it, and once it passes it goes live right away.</p>
+        </div>
+      </section>
+      <section class="page-section">
+        <div class="container">
+          <div class="form-layout">
+            <div class="form-card">
+              <h2>Your article</h2>
+              <p class="form-intro">Write for the reader first. Articles are published under your username — never under a business name.</p>
+              <form class="page-form" data-api-form="/api/submit-post">
+                <div class="form-field full"><label for="postTitle">Post title *</label><input id="postTitle" name="title" required placeholder="A clear title that promises something useful"></div>
+                <div class="form-field"><label for="postCategory">Category *</label><select id="postCategory" name="category" required><option value="food">Food &amp; Drink</option><option value="home">Home Services</option><option value="health">Health &amp; Wellness</option><option value="beauty">Beauty &amp; Personal Care</option><option value="digital">Digital &amp; Technology</option><option value="business">Business Services</option><option value="shopping">Shopping &amp; Retail</option><option value="travel">Travel &amp; Stay</option><option value="automotive">Automotive</option><option value="education">Education</option><option value="realestate">Real Estate</option><option value="construction">Construction</option><option value="other">Other</option></select></div>
+                <div class="form-field"><label for="postTags">Tags / keywords</label><input id="postTags" name="tags" placeholder="e.g. small business, marketing, tips"><p class="field-help">Separate tags with commas.</p></div>
+                <div class="form-field full"><label for="postSummary">Short summary *</label><textarea id="postSummary" name="summary" required placeholder="Two or three sentences: what will readers learn, and why is it useful?"></textarea></div>
+                <div class="form-field full"><label for="postContent">Post content *</label><textarea id="postContent" name="content" class="tall" required placeholder="Write your article here. Use short paragraphs and clear headings."></textarea><p class="field-help">Original work only, not published elsewhere. Maximum 1–2 outbound links.</p></div>
+                <div class="form-field full"><label>Featured image</label><label class="upload-box"><input type="file" accept="image/*"><strong>Click to upload an image</strong><span>JPG or PNG. Only upload images you have the right to use.</span></label></div>
+                <div class="form-field"><label for="postUsername">Username *</label><input id="postUsername" name="username" required placeholder="How your byline will appear"></div>
+                <div class="form-field"><label for="postEmail">Email *</label><input id="postEmail" name="email" type="email" required placeholder="you@example.com"><p class="field-help">For review updates only — never shown publicly.</p></div>
+                <div class="form-field full"><button class="btn btn-dark" type="submit">Publish article <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></button></div>
+              </form>
+              <div class="form-success"><strong>Thanks — your article is in.</strong> It enters the review queue; once approved it is published right away and we email you the link.</div>
+            </div>
+            <aside>
+              <div class="side-card">
+                <h3>Publishing guidelines</h3>
+                <ul class="check-list">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Original work, not published anywhere else.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Useful first, promotional second — teach something real.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Maximum 1–2 outbound links, only where they genuinely help.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>No thin copy written around a link, no guaranteed-link requests.</span></li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4L16 6"/></svg><span>Byline is your username — never a business name.</span></li>
+              </ul>
+              </div>
+              <div class="side-card">
+                <h3>How review works</h3>
+                <p>Every article is checked for originality, usefulness and fit. Articles that pass review are <strong>published right away</strong>. If something needs work, we email you what to fix. Submitting is always free.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+  
+  <FormScript />
+</BaseLayout>

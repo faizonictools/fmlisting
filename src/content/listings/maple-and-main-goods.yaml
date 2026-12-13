@@ -1,0 +1,13 @@
+name: "Maple & Main Goods"
+tagline: "Everyday goods from local makers: homeware, gifts and pantry staples."
+category: shopping
+country: united-states
+city: "Seattle, Washington, USA"
+description: "Maple & Main Goods stocks everyday things made by local makers: homeware, gifts, and pantry staples you will actually use.\n\nNew makers join the shelves every month, and everything is chosen to last."
+status: approved
+claimed: false
+verified: false
+featured: false
+example: true
+gradient: cafe
+order: 6

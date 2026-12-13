@@ -1,0 +1,13 @@
+name: "Apex Auto Care"
+tagline: "Honest servicing, brakes and diagnostics with clear upfront pricing."
+category: automotive
+country: united-states
+city: "Phoenix, Arizona, USA"
+description: "Apex Auto Care handles servicing, brakes and diagnostics with clear upfront pricing — you approve the quote before any work starts.\n\nSame-day slots for most jobs, and old parts shown to you on request."
+status: approved
+claimed: false
+verified: false
+featured: false
+example: true
+gradient: home
+order: 8

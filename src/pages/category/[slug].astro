@@ -1,0 +1,59 @@
+---
+export const prerender = true;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import { getCategories, getCountries, getListings, categoryName } from '../../lib/content';
+import { CATEGORY_ICONS, icon } from '../../lib/icons';
+
+export async function getStaticPaths() {
+  const categories = await getCategories();
+  return categories.map(c => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+
+const { category } = Astro.props;
+const categories = await getCategories();
+const countries = await getCountries();
+const listings = (await getListings()).filter(l => l.entry.category === category.slug);
+const related = categories.filter(c => c.slug !== category.slug).slice(0, 3);
+---
+<BaseLayout title={`${category.entry.name} businesses`} description={`${category.entry.name} businesses listed free on fmlisting.online.`} current="/categories/">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Categories', href: '/categories/' }, { label: category.entry.name }]}
+    kicker="Category"
+    title={`${category.entry.name} businesses.`}
+    lead={`${category.entry.description} Free to list, reviewed before they go live.`}
+  />
+  <section class="page-section">
+    <div class="container">
+      <div class="directory-toolbar"><div class="results-status">Showing <strong>example profiles</strong> in this category</div></div>
+      <div class="listing-grid" id="browseGrid">
+        {listings.map(l => (
+          <ListingCard slug={l.slug} entry={l.entry}
+            categoryName={categoryName(categories, l.entry.category)}
+            categoryIcon={category.entry.icon}
+            countryCode={countries.find(c => c.slug === l.entry.country)?.entry.code ?? ''} />
+        ))}
+      </div>
+      <div class="empty-state" style="margin-top:22px">
+        More {category.entry.name} businesses are on the way. Run one yourself?
+        <a href="/add-listing/" style="color:var(--leaf);font-weight:700">Add your free listing</a> and be one of the first here.
+      </div>
+
+      <div class="section-heading" style="margin-top:64px">
+        <div class="section-heading-copy"><div class="section-kicker">Keep exploring</div><h2>Related categories.</h2></div>
+        <a class="text-link" href="/categories/">All categories
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="category-tile-grid">
+        {related.map(c => (
+          <a class="category-tile" href={`/category/${c.slug}/`}>
+            <span class="category-tile-icon" set:html={icon(CATEGORY_ICONS[c.entry.icon] ?? CATEGORY_ICONS.business)} />
+            <span><h3>{c.entry.name}</h3><p>{c.entry.description}</p></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

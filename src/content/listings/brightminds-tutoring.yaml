@@ -1,0 +1,13 @@
+name: "BrightMinds Tutoring"
+tagline: "Patient one-to-one tutoring that helps students actually enjoy learning."
+category: education
+country: united-kingdom
+city: "London, England, UK"
+description: "BrightMinds pairs students with patient one-to-one tutors who make tricky subjects click.\n\nProgress updates for parents every month, and the first session is a free trial."
+status: approved
+claimed: false
+verified: false
+featured: false
+example: true
+gradient: studio
+order: 9

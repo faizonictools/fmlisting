@@ -1,0 +1,27 @@
+---
+import { PEN_ICON, icon } from '../lib/icons';
+
+interface Props {
+  slug: string;
+  entry: any;
+  categoryName: string;
+}
+const { slug, entry, categoryName } = Astro.props;
+---
+<article class="listing-card">
+  <div class={`listing-image ${entry.gradient}`}>
+    {entry.example && <span class="sample-badge">Example post</span>}
+    <span class="scene-symbol" set:html={icon(PEN_ICON)} />
+  </div>
+  <div class="listing-content">
+    <div class="listing-category"><span>{categoryName}</span>{entry.example && <span class="sample-label">Sample</span>}</div>
+    <h3>{entry.title}</h3>
+    <p>{entry.excerpt}</p>
+    <div class="listing-meta">
+      <span>{entry.author} · 5 min read</span>
+      <a class="listing-more" href={`/blog/${slug}/`}>Read article
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,39 @@
+---
+import { CATEGORY_ICONS, icon } from '../lib/icons';
+import { searchText } from '../lib/content';
+
+interface Props {
+  slug: string;
+  entry: any;
+  categoryName: string;
+  categoryIcon: string;
+  countryCode: string;
+}
+const { slug, entry, categoryName, categoryIcon, countryCode } = Astro.props;
+const search = searchText(entry.name, categoryName, entry.city);
+---
+<article class="listing-card" data-category={entry.category} data-country={countryCode} data-search={search}>
+  <div class={`listing-image ${entry.gradient}`}>
+    {entry.example && <span class="sample-badge">Example profile</span>}
+    {entry.verified && <span class="sample-badge" style="left:auto;right:52px">Verified</span>}
+    <button class="save-button" type="button" aria-label={`Save ${entry.name}`} aria-pressed="false">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 7.4c0 4.1-6.5 8.5-6.5 8.5S3.5 11.5 3.5 7.4A3.9 3.9 0 0 1 10 5.1a3.9 3.9 0 0 1 6.5 2.3Z"/></svg>
+    </button>
+    <span class="scene-symbol" set:html={icon(CATEGORY_ICONS[categoryIcon] ?? CATEGORY_ICONS.business)} />
+  </div>
+  <div class="listing-content">
+    <div class="listing-category"><span>{categoryName}</span>{entry.example && <span class="sample-label">Sample</span>}</div>
+    <h3>{entry.name}</h3>
+    <p>{entry.tagline || entry.description}</p>
+    <div class="listing-meta">
+      <span class="listing-location">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.5S4.5 12.6 4.5 8.4a5.5 5.5 0 0 1 11 0C15.5 12.6 10 17.5 10 17.5Z"/><circle cx="10" cy="8.4" r="2"/></svg>
+        {entry.city}
+      </span>
+      <a class="listing-more" href={`/listing/${slug}/`}>View details
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+      </a>
+    </div>
+    {!entry.claimed && <div class="listing-claim"><a href="/claim-listing/">Claim this listing</a></div>}
+  </div>
+</article>

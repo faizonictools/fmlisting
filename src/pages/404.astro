@@ -1,0 +1,20 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found" description="This page could not be found on fmlisting.online.">
+  <section class="not-found">
+    <div class="container">
+      <div class="code" aria-hidden="true">404</div>
+      <h1>This page wandered off.</h1>
+      <p>The page you are looking for does not exist, or may have moved. Try the directory, the articles, or head back home.</p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="/">Back to home
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="/listings/">Explore listings</a>
+        <a class="btn btn-ghost" href="/blog/">Read articles</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

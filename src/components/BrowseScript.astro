@@ -1,0 +1,95 @@
+---
+// Client-side filtering for listing grids (category buttons + search + country).
+---
+<script>
+  let activeCategory = 'all';
+  let activeCategoryLabel = 'All';
+
+  function applyFilters() {
+    const grid = document.querySelector('#listingGrid, #browseGrid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll('.listing-card')];
+    const browseSearch = document.querySelector('#browseSearch');
+    const business = document.querySelector('#businessSearch');
+    const location = document.querySelector('#locationSearch');
+    const countrySel = document.querySelector('#browseCountry');
+    let terms = [];
+    if (browseSearch && browseSearch.value.trim()) {
+      terms = browseSearch.value.trim().toLowerCase().split(/\s+/);
+    } else if (business || location) {
+      const q = ((business ? business.value : '') + ' ' + (location ? location.value : ''))
+        .trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, ' ');
+      terms = q.split(/\s+/).filter(Boolean);
+    }
+    const country = countrySel ? countrySel.value : 'all';
+    let shown = 0;
+    cards.forEach(card => {
+      const catOk = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const countryOk = country === 'all' || card.dataset.country === country;
+      const hay = (card.dataset.search || '').toLowerCase();
+      const termOk = terms.length === 0 || terms.every(t => hay.includes(t));
+      const show = catOk && countryOk && termOk;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    const noRes = document.querySelector('#noResults, #browseNoResults');
+    if (noRes) noRes.hidden = shown > 0;
+    const filtering = terms.length > 0 || activeCategory !== 'all' || country !== 'all';
+    const status = document.querySelector('#resultsStatus, #browseStatus');
+    if (status) {
+      status.innerHTML = filtering
+        ? 'Showing <strong>' + shown + ' matching example ' + (shown === 1 ? 'profile' : 'profiles') + '</strong>'
+        : (grid.id === 'listingGrid'
+            ? 'Showing <strong>' + cards.length + ' sample profiles</strong>'
+            : 'Showing <strong>' + cards.length + ' example profiles</strong>');
+    }
+    const clearBtn = document.querySelector('#clearSearch');
+    if (clearBtn) clearBtn.hidden = !filtering;
+    const heading = document.querySelector('#directoryHeading');
+    if (heading) {
+      heading.textContent = terms.length
+        ? 'Results for \u201c' + ((business && business.value) || (location && location.value) || '').trim() + '.\u201d'
+        : activeCategory !== 'all' ? activeCategoryLabel + ' profiles.' : 'A glimpse of the directory.';
+    }
+  }
+
+  document.querySelectorAll('#categoryFilters .filter-btn, #browseFilters .filter-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.filter;
+      activeCategoryLabel = button.textContent.trim();
+      button.parentElement.querySelectorAll('.filter-btn').forEach(b =>
+        b.classList.toggle('is-active', b === button));
+      applyFilters();
+    });
+  });
+
+  const clearBtn = document.querySelector('#clearSearch');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      const business = document.querySelector('#businessSearch');
+      const location = document.querySelector('#locationSearch');
+      if (business) business.value = '';
+      if (location) location.value = '';
+      activeCategory = 'all';
+      activeCategoryLabel = 'All';
+      document.querySelectorAll('#categoryFilters .filter-btn').forEach(b =>
+        b.classList.toggle('is-active', b.dataset.filter === 'all'));
+      applyFilters();
+    });
+  }
+
+  const searchForm = document.querySelector('#searchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', event => {
+      event.preventDefault();
+      applyFilters();
+      const dir = document.querySelector('#directory');
+      if (dir) dir.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  const browseSearch = document.querySelector('#browseSearch');
+  if (browseSearch) browseSearch.addEventListener('input', applyFilters);
+  const browseCountry = document.querySelector('#browseCountry');
+  if (browseCountry) browseCountry.addEventListener('change', applyFilters);
+</script>

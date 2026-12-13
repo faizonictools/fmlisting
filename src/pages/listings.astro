@@ -1,0 +1,58 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ListingCard from '../components/ListingCard.astro';
+import FilterButtons from '../components/FilterButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import BrowseScript from '../components/BrowseScript.astro';
+import { getCategories, getCountries, getListings, categoryName } from '../lib/content';
+import { SEARCH_ICON, icon } from '../lib/icons';
+
+const categories = await getCategories();
+const countries = await getCountries();
+const listings = await getListings();
+---
+<BaseLayout title="Explore listings" description="Browse free business listings from around the world on fmlisting.online." current="/listings/">
+  <PageHero
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Explore listings' }]}
+    kicker="Business directory"
+    title="Explore the listings."
+    lead="Free profiles from businesses around the world. The profiles below are examples showing how listings will look — real businesses replace them at launch."
+  />
+  <section class="page-section">
+    <div class="container">
+      <div class="browse-toolbar">
+        <label class="browse-search"><span set:html={icon(SEARCH_ICON, 17)} /><input id="browseSearch" type="search" placeholder="Search businesses, categories or places" aria-label="Search listings" /></label>
+        <select class="browse-select" id="browseCountry" aria-label="Filter by country">
+          <option value="all">All countries</option>
+          {countries.map(c => <option value={c.entry.code}>{c.entry.name}</option>)}
+        </select>
+      </div>
+      <FilterButtons categories={categories} />
+      <div class="directory-toolbar"><div class="results-status" id="browseStatus" aria-live="polite">Showing <strong>{listings.length} example profiles</strong></div></div>
+      <div class="listing-grid" id="browseGrid">
+        {listings.map(l => (
+          <ListingCard slug={l.slug} entry={l.entry}
+            categoryName={categoryName(categories, l.entry.category)}
+            categoryIcon={categories.find(c => c.slug === l.entry.category)?.entry.icon ?? 'business'}
+            countryCode={countries.find(c => c.slug === l.entry.country)?.entry.code ?? ''} />
+        ))}
+      </div>
+      <div class="no-results" id="browseNoResults" hidden>
+        <strong>No example profiles matched.</strong>
+        <p>Try a different category or country — or be the first real business in this spot.</p>
+      </div>
+
+      <div style="margin-top:64px">
+        <CtaBand
+          title="Not listed yet?"
+          text="Your customers are already searching. Add your business for free and get discovered — review first, then live."
+          btnLabel="Add your free listing"
+          btnHref="/add-listing/"
+        />
+      </div>
+    </div>
+  </section>
+  <BrowseScript />
+</BaseLayout>

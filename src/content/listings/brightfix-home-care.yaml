@@ -1,0 +1,13 @@
+name: "BrightFix Home Care"
+tagline: "Reliable cleaning, small repairs and seasonal home care, booked in minutes."
+category: home-improvement
+country: united-states
+city: "Denver, Colorado, USA"
+description: "BrightFix Home Care helps busy households keep on top of the jobs that never quite get done: regular cleaning, small repairs, gutter clearing and seasonal tidy-ups.\n\nBook a slot, tell us the list, and a vetted local pro shows up with everything needed. Clear pricing before we start, no surprises after."
+status: approved
+claimed: false
+verified: false
+featured: true
+example: true
+gradient: home
+order: 1

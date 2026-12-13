@@ -1,0 +1,5 @@
+name: "Real Estate"
+description: "Agents, rentals and property services."
+icon: realestate
+status: live
+order: 10

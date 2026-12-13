@@ -1,0 +1,25 @@
+name: "Riverside Coffee Co."
+tagline: "Slow mornings, house-roasted beans and a sunny corner made for laptop work."
+category: restaurants-food
+country: united-states
+city: "Portland, Oregon, USA"
+description: "Riverside Coffee Co. is a neighborhood café built around two simple ideas: roast the beans in-house, and make the room feel easy to stay in. Mornings start with fresh pastries from a local bakery, and the espresso bar runs all day.\n\nThere is fast Wi-Fi, plenty of plugs, and a quiet corner that regulars quietly fight over. Whether you are meeting a client, finishing a chapter, or just watching the river go by, you are welcome here."
+address: "123 Example Street, Portland, Oregon, USA"
+phone: "+1 (555) 010-2846"
+website: "https://example.com"
+email: "hello@example.com"
+hours: "Monday – Friday|7:00 AM – 6:00 PM\nSaturday|8:00 AM – 5:00 PM\nSunday|8:00 AM – 3:00 PM"
+services:
+  - House-roasted coffee
+  - Fresh pastries
+  - Fast Wi-Fi
+  - Laptop friendly
+  - Beans to take home
+  - Outdoor seating
+status: approved
+claimed: false
+verified: false
+featured: true
+example: true
+gradient: cafe
+order: 0

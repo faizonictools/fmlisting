@@ -1,0 +1,13 @@
+---
+interface Props {
+  categories: { slug: string; entry: any }[];
+  id?: string;
+}
+const { categories, id = 'browseFilters' } = Astro.props;
+---
+<div class="category-filters" id={id} role="group" aria-label="Filter by category">
+  <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+  {categories.map(c => (
+    <button class="filter-btn" type="button" data-filter={c.slug}>{c.entry.name}</button>
+  ))}
+</div>
